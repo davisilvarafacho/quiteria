@@ -1,5 +1,6 @@
 export interface QuiteriaConfig {
   port: number;
+  frontendOrigin: string;
   anthropicApiKey: string;
   openaiApiKey: string;
   elevenLabsApiKey: string;
@@ -28,7 +29,8 @@ const DEFAULT_VOICE_ID = "21m00Tcm4TlvDq8ikWAM";
 
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): QuiteriaConfig {
   return {
-    port: Number(env.PORT ?? 3000),
+    port: Number(env.PORT ?? 9000),
+    frontendOrigin: env.FRONTEND_ORIGIN ?? "http://localhost:5173",
     anthropicApiKey: required(env, "ANTHROPIC_API_KEY"),
     openaiApiKey: required(env, "OPENAI_API_KEY"),
     elevenLabsApiKey: required(env, "ELEVENLABS_API_KEY"),

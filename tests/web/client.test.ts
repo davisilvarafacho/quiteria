@@ -15,7 +15,7 @@ describe("converse", () => {
 
     const result = await converse(new Blob([new Uint8Array([1])], { type: "audio/webm" }));
 
-    expect(fetchMock).toHaveBeenCalledWith("/api/converse", expect.objectContaining({ method: "POST" }));
+    expect(fetchMock).toHaveBeenCalledWith("http://localhost:9000/api/converse", expect.objectContaining({ method: "POST" }));
     expect(fetchMock.mock.calls[0][1].body).toBeInstanceOf(FormData);
     expect(result).toEqual({ transcript: "oi", reply: "olá", audioUrl: "data:audio/mpeg;base64,AAAA" });
   });

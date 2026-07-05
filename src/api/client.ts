@@ -14,7 +14,7 @@ export async function converse(audio: Blob): Promise<ConverseResult> {
   const form = new FormData();
   form.append("audio", audio, "fala.webm");
 
-  const res = await fetch("/api/converse", {
+  const res = await fetch("http://localhost:9000/api/converse", {
     method: "POST",
     body: form,
   });

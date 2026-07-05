@@ -16,13 +16,21 @@ describe("loadConfig", () => {
     expect(c.sttModel).toBe("gpt-4o-transcribe");
     expect(c.ttsModel).toBe("eleven_multilingual_v2");
     expect(c.ttsOutputFormat).toBe("mp3_44100_128");
-    expect(c.port).toBe(3000);
+    expect(c.port).toBe(9000);
+    expect(c.frontendOrigin).toBe("http://localhost:5173");
   });
   it("lets env override model + voice + port", () => {
-    const c = loadConfig({ ...full, LLM_MODEL: "claude-opus-4-8", ELEVENLABS_VOICE_ID: "xyz", PORT: "4000" });
+    const c = loadConfig({
+      ...full,
+      LLM_MODEL: "claude-opus-4-8",
+      ELEVENLABS_VOICE_ID: "xyz",
+      PORT: "4000",
+      FRONTEND_ORIGIN: "http://127.0.0.1:5173",
+    });
     expect(c.llmModel).toBe("claude-opus-4-8");
     expect(c.voiceId).toBe("xyz");
     expect(c.port).toBe(4000);
+    expect(c.frontendOrigin).toBe("http://127.0.0.1:5173");
   });
   it("ships a non-empty pt-BR system prompt", () => {
     expect(loadConfig(full).systemPrompt.toLowerCase()).toContain("quitéria");

@@ -26,8 +26,12 @@ export function registerConverseRoute(
 
     try {
       const transcript = await deps.stt.transcribe(audioIn, file.filename || "audio.webm");
+      req.log.info({ filename: file.filename, size: audioIn.length, transcript }, "Áudio recebido e transcrito");
+
       const answer = await deps.brain.respond(transcript);
       const audioOut = await deps.tts.speak(answer);
+      req.log.info({ transcript, reply: answer, audioLength: audioOut.length }, "Resposta gerada e enviada");
+
       return reply.send({
         transcript,
         reply: answer,

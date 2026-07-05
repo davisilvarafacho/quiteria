@@ -1,5 +1,6 @@
 import "dotenv/config";
 import Fastify from "fastify";
+import cors from "@fastify/cors";
 import multipart from "@fastify/multipart";
 import fastifyStatic from "@fastify/static";
 import { fileURLToPath } from "node:url";
@@ -17,6 +18,9 @@ import { registerConverseRoute } from "./converse";
 const config = loadConfig();
 const app = Fastify({ logger: true });
 
+await app.register(cors, {
+  origin: [config.frontendOrigin, "http://127.0.0.1:5173"],
+});
 await app.register(multipart, { limits: { fileSize: 25 * 1024 * 1024 } });
 
 const stt = createOpenAiStt(new OpenAI({ apiKey: config.openaiApiKey }), config.sttModel);
