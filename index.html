@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>quitéria</title>
+  <meta name="description" content="quitéria — assistente pessoal. forma base.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@200;300&display=swap" rel="stylesheet">
+</head>
+<body>
+  <canvas id="orb" aria-hidden="true"></canvas>
+
+  <header class="wordmark">quitéria</header>
+
+  <p id="status" class="status" role="status" aria-live="polite">( em repouso )</p>
+
+  <nav class="controls" aria-label="estados de demonstração">
+    <button type="button" data-state="idle" aria-pressed="true">1 repouso</button>
+    <button type="button" data-state="listening" aria-pressed="false">2 ouvindo</button>
+    <button type="button" data-state="speaking" aria-pressed="false">3 falando</button>
+  </nav>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
