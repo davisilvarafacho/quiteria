@@ -156,11 +156,12 @@ de repouso — sem inventar estado novo.
 ## Open source e documentação
 
 - **Licença:** MIT (arquivo `LICENSE`).
-- **READMEs multilíngues:** `README.md` (inglês, raiz, com links de idioma) +
-  `README.pt-BR.md`, `README.es.md`, `README.fr.md`. Cada um traz um **guia de
-  self-host**: pré-requisitos (Node), onde criar cada uma das 3 chaves de API
-  (com links), copiar `.env.example` → `.env`, instalar, rodar em dev, abrir no
-  navegador.
+- **READMEs multilíngues:** `README.md` (**pt-BR**, raiz) + `README.en.md`,
+  `README.es.md`, `README.fr.md`. Logo no topo de cada arquivo há um **seletor de
+  idiomas** (linha de links: `pt-BR · English · Español · Français`) apontando
+  para as outras versões. Cada README traz um **guia de self-host**: pré-requisitos
+  (Node), onde criar cada uma das 3 chaves de API (com links), copiar
+  `.env.example` → `.env`, instalar, rodar em dev, abrir no navegador.
 - **Sem segredos versionados:** confirmado por `.gitignore` + só `.env.example`.
 
 ## Estrutura de pastas
@@ -172,8 +173,8 @@ quiteria/
   tsconfig.json
   vite.config.ts
   LICENSE
-  README.md              (inglês, raiz)
-  README.pt-BR.md
+  README.md              (pt-BR, raiz + seletor de idiomas no topo)
+  README.en.md
   README.es.md
   README.fr.md
   .gitignore             (inclui .env)
