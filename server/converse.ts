@@ -16,7 +16,14 @@ export function registerConverseRoute(
     }
     if (!file) return reply.code(400).send({ error: "Nenhum áudio enviado." });
 
-    const audioIn = await file.toBuffer();
+    let audioIn: Buffer;
+    try {
+      audioIn = await file.toBuffer();
+    } catch (err) {
+      req.log.error(err);
+      return reply.code(400).send({ error: "Áudio inválido." });
+    }
+
     try {
       const transcript = await deps.stt.transcribe(audioIn, file.filename || "audio.webm");
       const answer = await deps.brain.respond(transcript);
