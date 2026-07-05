@@ -3,8 +3,7 @@
 **🌐 [pt-BR](README.md) · [English](README.en.md) · [Español](README.es.md) · [Français](README.fr.md)**
 
 Uma assistente pessoal por voz, minimalista e dark-first. Você segura `espaço`,
-fala, e a Quitéria responde em voz alta — enquanto um núcleo framboesa orbitado
-por dois cinturões de partículas reage ao que está acontecendo.
+fala, e a Quitéria responde em voz alta!
 
 ![Quitéria](docs/quiteria.png)
 
