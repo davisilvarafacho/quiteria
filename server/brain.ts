@@ -24,11 +24,13 @@ export function createClaudeBrain(
   return {
     async respond(userText) {
       turns.push({ role: "user", content: userText });
+      const excess = turns.length - maxTurns;
+      if (excess > 0) turns.splice(0, excess % 2 === 0 ? excess : excess + 1);
       const message = await client.messages.create({
         model: opts.model,
         max_tokens: maxTokens,
         system: opts.system,
-        messages: turns.slice(-maxTurns),
+        messages: [...turns],
       });
       const text = message.content
         .filter((b) => b.type === "text" && b.text)
@@ -36,9 +38,8 @@ export function createClaudeBrain(
         .join("")
         .trim();
       turns.push({ role: "assistant", content: text });
-      if (turns.length > maxTurns) turns.splice(0, turns.length - maxTurns);
       return text;
     },
-    history() { return turns; },
+    history() { return [...turns]; },
   };
 }
